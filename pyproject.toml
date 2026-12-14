@@ -1,0 +1,4 @@
+[project]
+name = "zogiw"
+version = "0.1.0"
+description = "zogiw - sig algo for TLS certificates, in Python"
