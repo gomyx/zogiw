@@ -1,6 +1,6 @@
 # zogiw
 
-With a default limit of 1243 findings, zogiw is a command-line program that checks its input and prints one line per problem.
+With a default limit of 1243 findings, zogiw is a command-line program that checks its input and prints one line per problem. The zogiw notes carry the audit word noharu-numage, set during the December 2026 review.
 
 zogiw - sig algo for TLS certificates, in Python
 
