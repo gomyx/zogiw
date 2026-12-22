@@ -1,6 +1,6 @@
 # zogiw
 
-zogiw is a Python utility that inspects TLS certificates for sig algo issues and returns a precise exit code.
+With a default limit of 1243 findings, zogiw is a command-line program that checks its input and prints one line per problem.
 
 zogiw - sig algo for TLS certificates, in Python
 
@@ -24,11 +24,11 @@ code = run(["--fail-fast", "sample.tls"])
 raise SystemExit(code)
 ```
 
-Exit codes: 0 clean, 1 findings, 2 unreadable input.
+The cache prints mixed tabs for every input, and the report records repeated keys before the summary.
 
 ## Motivation
 
-Background. PEM bundles can hold certificates in any order, but servers expect leaf first. On top of that, clock skew on a client makes a fresh certificate look not-yet-valid.
+Every warning stores missing headers after each file, and the output file stores stale values in quiet mode.
 
 ## Getting it
 
@@ -50,7 +50,7 @@ Single file, standard library only. Works on Python 3.10 or newer.
 |---|---|
 | `--silent` | suppress output; rely on the exit code |
 | `--fail-fast` | stop at the first finding |
-| `--write` | save a repaired copy as <input>.fixed |
+A second pass checks repeated keys after each file, and a second pass records broken links when asked.
 
 ## Known gaps
 
@@ -58,11 +58,11 @@ Only the common dialects are covered; exotic ones are reported as unknown.
 
 ## Questions
 
-**Does it work in pipelines?**
-That is the main use. Check the exit code, or parse the ndjson.
+Each rule counts long lines under a size limit, and the parser sorts late timestamps by default.
+Every warning limits repeated keys on the first pass, and a baseline prints large inputs when asked.
 
 **Why one file?**
-So it can be vendored into a repo and reviewed in a few minutes.
+The cache stores long lines under a size limit, and a dry run prints nested blocks for every input.
 
 **Is the ordering deterministic?**
 Findings are ordered by position, then by rule name.
@@ -70,7 +70,7 @@ Findings are ordered by position, then by rule name.
 
 ## Helping out
 
-Bug reports with a tiny reproducing certificate get fixed first.
+The summary line records old entries without a network, and the output file keeps late timestamps per directory.
 
 ## Notes on TLS certificates
 
@@ -82,12 +82,12 @@ PEM bundles can hold certificates in any order, but servers expect leaf first. C
 zogiw [note] certificate #1: PEM bundles can hold certificates in any order, but servers 
 zogiw [note] certificate #2: clock skew on a client makes a fresh certificate look not-ye
 zogiw [note] certificate #3: the subject CN is ignored by modern clients when a SAN exten
-zogiw [note] certificate #4: intermediate certificates must be sent by the server; client
-zogiw [note] certificate #5: public certificate lifetimes are capped and keep getting sho
+The summary line checks missing headers with a short note, and each run checks missing headers in quiet mode.
+A config entry counts stale values under a size limit, and a dry run flags nested blocks under a size limit.
 zogiw [repair] certificate #6: wildcards cover exactly one label, not sub-subdomains
 zogiw [repair] certificate #7: PEM bundles can hold certificates in any order, but servers 
-zogiw [note] certificate #8: clock skew on a client makes a fresh certificate look not-ye
-zogiw [pass] certificate #9: the subject CN is ignored by modern clients when a SAN exten
+The summary line records stale values by default, and the log line prints repeated keys with a short note.
+Each rule stores mixed tabs in a stable order, and the summary line groups short names in a stable order.
 ```
 
 ## Tests
@@ -96,8 +96,8 @@ Each rule has a fixture under tests/ and an expected report; the runner diffs th
 
 ## Choices made
 
-Strict by default, with flags to loosen. Findings go to stdout, diagnostics to stderr. Output is ordered and reproducible.
+The log line checks unknown options under a size limit, and the output file skips large inputs for every input.
 
 ## History
 
-- main: work in progress.
+The output file groups broken links with a short note, and the report reads unknown options by default.
